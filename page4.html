@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Forever 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9ecf, #ffc3e6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        position: relative;
+        animation: fadeIn 1.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* Center Video */
+    .main-video {
+        width: 340px;
+        height: 500px;
+        object-fit: cover;
+        border-radius: 25px;
+        border: 6px solid white;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        z-index: 10;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { box-shadow: 0 0 20px #ff4db8; }
+        to { box-shadow: 0 0 40px #ff0088; }
+    }
+
+    /* Floating Images */
+    .small {
+        width: 140px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 20px;
+        position: absolute;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        border: 4px solid white;
+        transition: transform 0.5s ease;
+    }
+
+    .small:hover {
+        transform: scale(1.1);
+    }
+
+    .pic1 { top: 8%; left: 10%; transform: rotate(-15deg); }
+    .pic2 { bottom: 10%; left: 15%; transform: rotate(12deg); }
+    .pic3 { top: 12%; right: 12%; transform: rotate(10deg); }
+    .pic4 { bottom: 8%; right: 15%; transform: rotate(-12deg); }
+
+    /* Romantic Text */
+    .text {
+        position: absolute;
+        bottom: 40px;
+        font-size: 1.6rem;
+        color: white;
+        font-weight: bold;
+        text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        animation: textFade 2s ease-in-out;
+    }
+
+    @keyframes textFade {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Surrounding Photos -->
+<img src="pic1.jpg" class="small pic1">
+<img src="pic2.jpg" class="small pic2">
+<img src="pic3.jpg" class="small pic3">
+<img src="pic4.jpg" class="small pic4">
+
+<!-- Center Video -->
+<video id="mainVideo" class="main-video" autoplay playsinline>
+    <source src="main.mp4" type="video/mp4">
+</video>
+
+<!-- Bottom Romantic Text -->
+<div class="text">
+    You Are My Favorite Forever 💕
+</div>
+
+<script>
+    const video = document.getElementById("mainVideo");
+
+    // Try autoplay with sound
+    video.play().catch(() => {
+        // If blocked, play on first user interaction
+        document.body.addEventListener("click", function () {
+            video.play();
+        }, { once: true });
+    });
+</script>
+
+</body>
+</html>

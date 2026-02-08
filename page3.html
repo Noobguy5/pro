@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever?</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at top, #ff758c, #1e1e2f);
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+        transition: opacity 1s ease;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    #counter {
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        color: #ffd6f6;
+    }
+
+    h2 {
+        margin-top: 10px;
+    }
+
+    .buttons {
+        margin-top: 30px;
+        position: relative;
+    }
+
+    button {
+        padding: 15px 30px;
+        margin: 10px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: white;
+        color: #ff4d88;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: #444;
+        color: white;
+        position: absolute;
+    }
+
+    #message {
+        margin-top: 30px;
+        font-size: 1.4rem;
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>I Don’t Just Want Today… ❤️</h1>
+<p id="counter"></p>
+
+<h2>Will You Stay With Me Forever? 💍</h2>
+
+<div class="buttons">
+    <button id="yesBtn">YES 😍</button>
+    <button id="noBtn">NO 😅</button>
+</div>
+
+<div id="message">You just made me the happiest person alive ❤️</div>
+
+<script>
+    // Anniversary date
+    const startDate = new Date("2026-01-14T22:51:00");
+
+    function updateCounter() {
+        const now = new Date();
+        const diff = now - startDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+        document.getElementById("counter").innerText =
+            `We’ve been together for ${days} days, ${hours} hours, ${minutes} minutes ❤️`;
+    }
+
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // YES BUTTON
+    document.getElementById("yesBtn").addEventListener("click", function() {
+
+        document.getElementById("message").style.display = "block";
+        launchConfetti();
+
+        // Fade out then go to page4
+        setTimeout(function() {
+            document.body.style.opacity = "0";
+        }, 2500);
+
+        setTimeout(function() {
+            window.location.href = "page4.html";
+        }, 3500);
+
+    });
+
+    // RUNNING NO BUTTON
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", function() {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 60);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // Confetti Effect
+    function launchConfetti() {
+        for (let i = 0; i < 120; i++) {
+            const confetti = document.createElement("div");
+            confetti.style.position = "absolute";
+            confetti.style.width = "8px";
+            confetti.style.height = "8px";
+            confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            confetti.style.left = Math.random() * window.innerWidth + "px";
+            confetti.style.top = "-10px";
+            confetti.style.borderRadius = "50%";
+            document.body.appendChild(confetti);
+
+            let fall = setInterval(() => {
+                confetti.style.top = parseInt(confetti.style.top) + 6 + "px";
+
+                if (parseInt(confetti.style.top) > window.innerHeight) {
+                    clearInterval(fall);
+                    confetti.remove();
+                }
+            }, 15);
+        }
+    }
+</script>
+
+</body>
+</html>
